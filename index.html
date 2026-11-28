@@ -1,0 +1,1936 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GitHub Achievements Tracker: Check Badge Progress &amp; Next Tier</title>
+  <meta name="description" content="Estimate your GitHub profile achievements, check Pull Shark and Starstruck tier progress, and see exact next steps to unlock every badge.">
+  <meta name="author" content="Shrijeet Singh">
+  <link rel="canonical" href="https://shrijeetdev.github.io/github-achievements/">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="GitHub Achievements Tracker: Check Badge Progress &amp; Next Tier">
+  <meta property="og:description" content="Estimate your GitHub profile achievements, check Pull Shark and Starstruck tier progress, and see exact next steps to unlock every badge.">
+  <meta property="og:url" content="https://shrijeetdev.github.io/github-achievements/">
+  <meta property="og:site_name" content="GitHub Achievements Tracker">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="GitHub Achievements Tracker: Check Badge Progress &amp; Next Tier">
+  <meta name="twitter:description" content="Estimate your GitHub profile achievements, check Pull Shark and Starstruck tier progress, and see exact next steps to unlock every badge.">
+
+  <!-- Inline SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D1117'/%3E%3Cpolygon points='32,10 38.5,23.5 53.5,25.5 42.5,36 45.2,51 32,43.8 18.8,51 21.5,36 10.5,25.5 25.5,23.5' fill='none' stroke='%23E3B341' stroke-width='4' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%233FB950'/%3E%3C/svg%3E">
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "GitHub Achievements Tracker",
+    "url": "https://shrijeetdev.github.io/github-achievements/",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Web",
+    "description": "Estimate your GitHub profile achievements, check Pull Shark and Starstruck tier progress, and see exact next steps to unlock every badge.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "author": {
+      "@type": "Person",
+      "name": "Shrijeet Singh",
+      "url": "https://shrijeetsingh.com"
+    }
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #0D1117;
+      --surface: #161B22;
+      --surface-elevated: #1C2128;
+      --border: #30363D;
+      --text: #E6EDF3;
+      --muted: #8B949E;
+      --accent: #3FB950;
+      --accent-hover: #2EA043;
+      --accent2: #15E0ED;
+      --bronze: #CD7F32;
+      --silver: #C0C0C0;
+      --gold: #E3B341;
+      --danger: #F85149;
+      --warning: #D29922;
+      --radius: 12px;
+      --radius-sm: 8px;
+      --shadow: 0 8px 24px rgba(1, 4, 9, 0.45);
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+      --font-mono: ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, Liberation Mono, monospace;
+    }
+
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #F6F8FA;
+        --surface: #FFFFFF;
+        --surface-elevated: #F3F4F6;
+        --border: #D0D7DE;
+        --text: #1F2328;
+        --muted: #656D76;
+        --accent: #1A7F37;
+        --accent-hover: #116329;
+        --accent2: #0969DA;
+        --bronze: #A8601C;
+        --silver: #57606A;
+        --gold: #9A6700;
+        --danger: #CF222E;
+        --warning: #9A6700;
+        --shadow: 0 4px 16px rgba(31, 35, 40, 0.08);
+      }
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--accent2);
+      text-decoration: none;
+    }
+
+    a:hover, a:focus-visible {
+      text-decoration: underline;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent2);
+      outline-offset: 2px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    .site-header {
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      padding: 20px 0;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1.25;
+    }
+
+    .brand p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 9px 15px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-elevated);
+      color: var(--text);
+      cursor: pointer;
+      text-decoration: none;
+      transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.1s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      border-color: var(--muted);
+      text-decoration: none;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .btn-sm {
+      padding: 6px 12px;
+      font-size: 0.82rem;
+    }
+
+    /* Main Search Card */
+    main {
+      padding: 28px 0 56px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .search-section {
+      margin-bottom: 24px;
+    }
+
+    .search-form {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .input-wrap {
+      position: relative;
+      flex: 1 1 240px;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-prefix {
+      position: absolute;
+      left: 14px;
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 0.95rem;
+      pointer-events: none;
+    }
+
+    .text-input {
+      width: 100%;
+      font-family: inherit;
+      font-size: 1rem;
+      color: var(--text);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px 10px 34px;
+      transition: border-color 0.15s ease;
+    }
+
+    .text-input.no-prefix {
+      padding-left: 14px;
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+    }
+
+    .text-input:focus {
+      outline: none;
+      border-color: var(--accent2);
+    }
+
+    .search-meta {
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .sample-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .link-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      font: inherit;
+      color: var(--accent2);
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    .token-details {
+      margin-top: 14px;
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+
+    .token-details summary {
+      cursor: pointer;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--muted);
+      user-select: none;
+    }
+
+    .token-details summary:hover {
+      color: var(--text);
+    }
+
+    .token-body {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .token-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .token-note {
+      margin: 0;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    /* Status & Alerts */
+    .status-banner {
+      display: none;
+      margin-bottom: 24px;
+      padding: 14px 18px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 0.92rem;
+    }
+
+    .status-banner.visible {
+      display: block;
+    }
+
+    .status-banner.error {
+      border-color: var(--danger);
+      background: rgba(248, 81, 73, 0.08);
+    }
+
+    .status-banner.info {
+      border-color: var(--accent2);
+      background: rgba(21, 224, 237, 0.06);
+    }
+
+    /* Honest Disclaimer Strip */
+    .honesty-note {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 12px 16px;
+      margin-bottom: 20px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-elevated);
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .honesty-note strong {
+      color: var(--text);
+    }
+
+    /* Profile Header */
+    .profile-card {
+      margin-bottom: 24px;
+    }
+
+    .profile-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .profile-identity {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      flex: 1 1 320px;
+    }
+
+    .avatar {
+      width: 76px;
+      height: 76px;
+      border-radius: 50%;
+      border: 2px solid var(--border);
+      object-fit: cover;
+      flex-shrink: 0;
+      background: var(--bg);
+    }
+
+    .profile-names h2 {
+      margin: 0;
+      font-size: 1.4rem;
+      line-height: 1.25;
+    }
+
+    .profile-handle {
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      margin-top: 2px;
+      display: inline-block;
+    }
+
+    .profile-bio {
+      margin: 8px 0 0;
+      font-size: 0.94rem;
+      color: var(--text);
+      max-width: 62ch;
+    }
+
+    .profile-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+      gap: 12px;
+      margin-top: 20px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+
+    .stat-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .stat-value {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    /* Section Headers */
+    .section-heading {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 30px 0 14px;
+    }
+
+    .section-heading h2 {
+      margin: 0;
+      font-size: 1.18rem;
+    }
+
+    .section-heading span {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    /* Achievements Grid */
+    .achievements-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 16px;
+    }
+
+    .badge-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      position: relative;
+    }
+
+    .badge-card.tier-default {
+      border-top: 3px solid var(--accent);
+    }
+
+    .badge-card.tier-bronze {
+      border-top: 3px solid var(--bronze);
+    }
+
+    .badge-card.tier-silver {
+      border-top: 3px solid var(--silver);
+    }
+
+    .badge-card.tier-gold {
+      border-top: 3px solid var(--gold);
+    }
+
+    .badge-card.tier-unverified {
+      border-top: 3px solid var(--border);
+    }
+
+    .badge-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .badge-title-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .badge-emblem {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      font-weight: 700;
+      flex-shrink: 0;
+      background: var(--bg);
+      border: 2px solid var(--border);
+    }
+
+    .tier-default .badge-emblem {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .tier-bronze .badge-emblem {
+      border-color: var(--bronze);
+      color: var(--bronze);
+    }
+
+    .tier-silver .badge-emblem {
+      border-color: var(--silver);
+      color: var(--silver);
+    }
+
+    .tier-gold .badge-emblem {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .badge-name {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .badge-metric {
+      margin: 2px 0 0;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .tier-pill {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      white-space: nowrap;
+    }
+
+    .tier-pill.default {
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .tier-pill.bronze {
+      color: var(--bronze);
+      border-color: var(--bronze);
+    }
+
+    .tier-pill.silver {
+      color: var(--silver);
+      border-color: var(--silver);
+    }
+
+    .tier-pill.gold {
+      color: var(--gold);
+      border-color: var(--gold);
+    }
+
+    .tier-pill.locked, .tier-pill.unverified {
+      color: var(--muted);
+    }
+
+    /* Tier Progress Bar */
+    .progress-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .progress-track {
+      height: 9px;
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: var(--accent);
+      transition: width 0.35s ease;
+    }
+
+    .tier-bronze .progress-fill {
+      background: var(--bronze);
+    }
+
+    .tier-silver .progress-fill {
+      background: var(--silver);
+    }
+
+    .tier-gold .progress-fill {
+      background: var(--gold);
+    }
+
+    .tier-steps {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      font-family: var(--font-mono);
+      color: var(--muted);
+    }
+
+    .tier-steps span.reached {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .badge-desc {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .next-milestone {
+      margin-top: auto;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      font-size: 0.84rem;
+    }
+
+    .next-milestone strong {
+      color: var(--text);
+    }
+
+    /* Two-column utility layout */
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 20px;
+      margin-top: 24px;
+    }
+
+    /* Checklist */
+    .checklist {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .checklist li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      font-size: 0.88rem;
+    }
+
+    .check-status {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: var(--surface-elevated);
+      color: var(--accent2);
+      flex-shrink: 0;
+    }
+
+    .check-status.done {
+      color: var(--accent);
+    }
+
+    /* Top Repos */
+    .repo-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .repo-item {
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .repo-info {
+      min-width: 0;
+    }
+
+    .repo-name {
+      font-weight: 600;
+      font-size: 0.94rem;
+      word-break: break-word;
+    }
+
+    .repo-desc {
+      margin: 3px 0 0;
+      font-size: 0.83rem;
+      color: var(--muted);
+    }
+
+    .repo-stars {
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--gold);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Highlights Grid */
+    .highlights-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+    }
+
+    .highlight-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+
+    .highlight-card h3 {
+      margin: 0 0 6px;
+      font-size: 0.98rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .highlight-card p {
+      margin: 0;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* Glow-up Tips */
+    .tips-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+    }
+
+    .tip-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+
+    .tip-card h3 {
+      margin: 0 0 6px;
+      font-size: 0.96rem;
+      color: var(--accent2);
+    }
+
+    .tip-card p {
+      margin: 0;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* How it works & FAQ */
+    .info-section {
+      margin-top: 36px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    .how-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    .how-step {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+    }
+
+    .how-step-num {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .how-step h3 {
+      margin: 0 0 6px;
+      font-size: 0.96rem;
+    }
+
+    .how-step p {
+      margin: 0;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .faq-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 16px;
+    }
+
+    .faq-item summary {
+      font-weight: 600;
+      font-size: 0.94rem;
+      cursor: pointer;
+    }
+
+    .faq-item p {
+      margin: 10px 0 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 24px 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 480px) {
+      .card {
+        padding: 16px;
+      }
+      .avatar {
+        width: 60px;
+        height: 60px;
+      }
+      .brand h1 {
+        font-size: 1.18rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <svg class="brand-icon" viewBox="0 0 64 64" aria-hidden="true">
+          <rect width="64" height="64" rx="14" fill="#161B22" stroke="#30363D" stroke-width="2"/>
+          <polygon points="32,11 38.2,23.8 52.5,25.8 42,35.8 44.6,50 32,43.2 19.4,50 22,35.8 11.5,25.8 25.8,23.8" fill="none" stroke="#E3B341" stroke-width="3.5" stroke-linejoin="round"/>
+          <circle cx="32" cy="32" r="5.5" fill="#3FB950"/>
+        </svg>
+        <div>
+          <h1>GitHub Achievements Tracker</h1>
+          <p>Check estimated progress toward earnable GitHub profile badges and unlock your next tier.</p>
+        </div>
+      </div>
+      <a class="btn" href="https://github.com/shrijeetdev/github-achievements" target="_blank" rel="noopener noreferrer" aria-label="Star GitHub Achievements Tracker on GitHub">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/>
+        </svg>
+        Star on GitHub
+      </a>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Lookup Form -->
+    <section class="card search-section" aria-label="GitHub username lookup">
+      <form id="lookup-form" class="search-form" novalidate>
+        <div class="input-wrap">
+          <span class="input-prefix" aria-hidden="true">@</span>
+          <input
+            id="username-input"
+            class="text-input"
+            type="text"
+            name="username"
+            placeholder="Enter GitHub username (e.g. torvalds)"
+            aria-label="GitHub username"
+            autocomplete="off"
+            autocapitalize="none"
+            spellcheck="false"
+            required
+          >
+        </div>
+        <button id="submit-btn" class="btn btn-primary" type="submit">Check Achievements</button>
+      </form>
+
+      <div class="search-meta">
+        <div class="sample-actions">
+          <span>Not sure who to check?</span>
+          <button id="sample-btn" class="link-btn" type="button">Try a sample (torvalds)</button>
+        </div>
+        <span id="rate-info" aria-live="polite">Public API: 60 core/hr, 10 search/min</span>
+      </div>
+
+      <details class="token-details">
+        <summary>Optional: Add a GitHub Personal Access Token for higher rate limits</summary>
+        <div class="token-body">
+          <div class="token-row">
+            <input
+              id="token-input"
+              class="text-input no-prefix"
+              type="password"
+              placeholder="github_pat_..."
+              aria-label="Optional GitHub fine-grained personal access token"
+              autocomplete="off"
+            >
+            <button id="clear-token-btn" class="btn btn-sm" type="button">Clear Token</button>
+          </div>
+          <p class="token-note">
+            Kept in browser memory only and never saved to storage. For maximum safety, generate a fine-grained token with <strong>no repository permissions or scopes</strong> (public read-only access).
+          </p>
+        </div>
+      </details>
+    </section>
+
+    <!-- Status / Error / Cache Notice -->
+    <div id="status-banner" class="status-banner" role="status" aria-live="polite"></div>
+
+    <!-- Results Container -->
+    <div id="results-area" class="hidden">
+      <div class="honesty-note">
+        <span>
+          <strong>Estimated from public data:</strong> GitHub does not expose earned badges in its public API. Numbers below estimate eligibility from public activity.
+        </span>
+        <a id="real-badges-link" href="https://github.com" target="_blank" rel="noopener noreferrer">View real badges on GitHub &rarr;</a>
+      </div>
+
+      <!-- Profile Header -->
+      <section class="card profile-card" aria-label="GitHub profile summary">
+        <div class="profile-top">
+          <div class="profile-identity">
+            <img id="profile-avatar" class="avatar" src="" alt="" width="76" height="76">
+            <div class="profile-names">
+              <h2 id="profile-name"></h2>
+              <a id="profile-login-link" class="profile-handle" href="#" target="_blank" rel="noopener noreferrer"></a>
+              <p id="profile-bio" class="profile-bio"></p>
+            </div>
+          </div>
+          <div class="profile-actions">
+            <button id="copy-summary-btn" class="btn btn-sm" type="button">Copy my progress</button>
+            <button id="copy-link-btn" class="btn btn-sm" type="button">Copy shareable URL</button>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-label">Total Stars</div>
+            <div id="stat-stars" class="stat-value">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Public Repos</div>
+            <div id="stat-repos" class="stat-value">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Followers</div>
+            <div id="stat-followers" class="stat-value">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Following</div>
+            <div id="stat-following" class="stat-value">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Account Age</div>
+            <div id="stat-age" class="stat-value">-</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Earnable Achievements -->
+      <div class="section-heading">
+        <h2>Earnable Profile Achievements</h2>
+        <span>Tier thresholds: Default / Bronze / Silver / Gold</span>
+      </div>
+      <section id="achievements-grid" class="achievements-grid" aria-label="Earnable GitHub achievements"></section>
+
+      <!-- Checklist & Top Repos -->
+      <div class="two-col">
+        <section class="card" aria-label="Earn your next badge checklist">
+          <div class="section-heading" style="margin-top: 0;">
+            <h2>Earn your next badge</h2>
+            <span>Actionable roadmap</span>
+          </div>
+          <ul id="next-badge-checklist" class="checklist"></ul>
+        </section>
+
+        <section class="card" aria-label="Top 5 starred repositories">
+          <div class="section-heading" style="margin-top: 0;">
+            <h2>Top 5 Starred Repos</h2>
+            <span>Owned non-fork repos</span>
+          </div>
+          <ul id="top-repos-list" class="repo-list"></ul>
+        </section>
+      </div>
+
+      <!-- Profile Highlights -->
+      <div class="section-heading">
+        <h2>Profile Highlights</h2>
+        <span>Special sidebar status badges</span>
+      </div>
+      <section class="highlights-grid" aria-label="GitHub profile highlights">
+        <article class="highlight-card">
+          <h3>PRO <span class="tier-pill locked">Highlight</span></h3>
+          <p>Earned by subscribing to GitHub Pro (free for verified students and teachers via GitHub Education).</p>
+        </article>
+        <article class="highlight-card">
+          <h3>Developer Program Member <span class="tier-pill locked">Highlight</span></h3>
+          <p>Earned by joining the GitHub Developer Program with a registered OAuth App, GitHub App, or integration.</p>
+        </article>
+        <article class="highlight-card">
+          <h3>Security Bug Bounty Hunter <span class="tier-pill locked">Highlight</span></h3>
+          <p>Earned by reporting a valid vulnerability through the GitHub Security Bug Bounty program.</p>
+        </article>
+        <article class="highlight-card">
+          <h3>GitHub Security Advisory <span class="tier-pill locked">Highlight</span></h3>
+          <p>Earned when you are credited as a contributor on a published GitHub Security Advisory (CVE).</p>
+        </article>
+      </section>
+    </div>
+
+    <!-- Profile Glow-up Tips -->
+    <div class="section-heading">
+      <h2>Profile glow-up tips</h2>
+      <span>Stand out alongside your achievements</span>
+    </div>
+    <section class="tips-grid" aria-label="GitHub profile improvement tips">
+      <article class="tip-card">
+        <h3>1. Profile README</h3>
+        <p>Create a public repo matching your exact username and add a concise README.md introducing your stack, current focus, and flagship links.</p>
+      </article>
+      <article class="tip-card">
+        <h3>2. Pinned Repositories</h3>
+        <p>Pin up to 6 repositories that showcase your cleanest code, live demos, and active maintenance rather than empty forks.</p>
+      </article>
+      <article class="tip-card">
+        <h3>3. Repository Topics</h3>
+        <p>Add 3 to 7 relevant topic tags to your public repositories so developers searching GitHub can discover your projects organically.</p>
+      </article>
+      <article class="tip-card">
+        <h3>4. GitHub Pages</h3>
+        <p>Enable GitHub Pages on your documentation or static tools to ship live, zero-cost demos directly from your repository.</p>
+      </article>
+    </section>
+
+    <!-- How it works & FAQ -->
+    <section class="info-section" aria-label="How it works and frequently asked questions">
+      <div class="card">
+        <h2 style="margin: 0;">How it works</h2>
+        <div class="how-steps">
+          <div class="how-step">
+            <div class="how-step-num">STEP 01</div>
+            <h3>Minimal REST Queries</h3>
+            <p>Fetches your profile, up to 300 owned non-fork repositories, and merged pull request count directly from api.github.com in your browser.</p>
+          </div>
+          <div class="how-step">
+            <div class="how-step-num">STEP 02</div>
+            <h3>Tier Calculation</h3>
+            <p>Compares your highest single-repo star count against Starstruck thresholds and merged PR total against Pull Shark tiers.</p>
+          </div>
+          <div class="how-step">
+            <div class="how-step-num">STEP 03</div>
+            <h3>Honest Verification</h3>
+            <p>Clearly separates API-measurable progress from badges that require manual verification on your live GitHub profile tab.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 style="margin: 0;">Frequently Asked Questions</h2>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>Why are the numbers labeled "estimated from public data"?</summary>
+            <p>GitHub does not provide a public REST or GraphQL field listing the exact achievement badges displayed on a user profile. This tool calculates metrics using the same public signals (merged PRs and repository star counts) that power Pull Shark and Starstruck.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Why cannot Pair Extraordinaire, Galaxy Brain, YOLO, or Quickdraw be verified automatically?</summary>
+            <p>Inspecting commit trailers across every merged PR (Pair Extraordinaire), review timelines (YOLO), or issue close timestamps (Quickdraw) would exhaust unauthenticated API rate limits in seconds. Galaxy Brain relies on accepted Discussion answers, which are not exposed via the public REST search endpoint.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Does Starstruck count total stars across all repositories?</summary>
+            <p>No. Starstruck is awarded when a single public repository you own reaches 16, 128, 512, or 4,096 stars. Forked repositories do not count toward Starstruck.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Where is Galaxy Brain earned?</summary>
+            <p>Galaxy Brain is earned when your answer is marked as accepted inside a public repository's GitHub Discussions tab—not in the global GitHub Community discussions.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Are retired badges like Arctic Code Vault Contributor or Mars 2020 included?</summary>
+            <p>No. This tracker focuses exclusively on achievements that remain actively earnable today so every progress bar maps to an actionable goal.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Is my GitHub token stored or sent anywhere else?</summary>
+            <p>Never. All requests go directly from your browser to api.github.com. Any optional token you enter stays strictly in JavaScript memory and clears as soon as you refresh or close the tab.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        Built by <a href="https://shrijeetsingh.com" target="_blank" rel="noopener noreferrer">Shrijeet Singh</a>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/shrijeetdev" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://github.com/shrijeetdev/github-achievements" target="_blank" rel="noopener noreferrer">Star on GitHub</a>
+        <a href="https://shrijeetdev.github.io/" target="_blank" rel="noopener noreferrer">More free tools</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const CACHE_TTL_MS = 10 * 60 * 1000; // 10 minutes
+      const CACHE_PREFIX = "gh_ach_v1_";
+
+      // In-memory state only (token is never persisted)
+      let inMemoryToken = "";
+      let currentReport = null;
+
+      // DOM References
+      const form = document.getElementById("lookup-form");
+      const usernameInput = document.getElementById("username-input");
+      const submitBtn = document.getElementById("submit-btn");
+      const sampleBtn = document.getElementById("sample-btn");
+      const tokenInput = document.getElementById("token-input");
+      const clearTokenBtn = document.getElementById("clear-token-btn");
+      const rateInfoEl = document.getElementById("rate-info");
+      const statusBanner = document.getElementById("status-banner");
+      const resultsArea = document.getElementById("results-area");
+
+      const realBadgesLink = document.getElementById("real-badges-link");
+      const profileAvatar = document.getElementById("profile-avatar");
+      const profileName = document.getElementById("profile-name");
+      const profileLoginLink = document.getElementById("profile-login-link");
+      const profileBio = document.getElementById("profile-bio");
+      const statStars = document.getElementById("stat-stars");
+      const statRepos = document.getElementById("stat-repos");
+      const statFollowers = document.getElementById("stat-followers");
+      const statFollowing = document.getElementById("stat-following");
+      const statAge = document.getElementById("stat-age");
+
+      const achievementsGrid = document.getElementById("achievements-grid");
+      const nextBadgeChecklist = document.getElementById("next-badge-checklist");
+      const topReposList = document.getElementById("top-repos-list");
+      const copySummaryBtn = document.getElementById("copy-summary-btn");
+      const copyLinkBtn = document.getElementById("copy-link-btn");
+
+      // Safe sessionStorage helpers wrapped in try/catch
+      function readCache(username) {
+        try {
+          const raw = sessionStorage.getItem(CACHE_PREFIX + username.toLowerCase());
+          if (!raw) return null;
+          const parsed = JSON.parse(raw);
+          if (!parsed || typeof parsed.timestamp !== "number" || !parsed.data) {
+            return null;
+          }
+          if (Date.now() - parsed.timestamp > CACHE_TTL_MS) {
+            sessionStorage.removeItem(CACHE_PREFIX + username.toLowerCase());
+            return null;
+          }
+          return parsed;
+        } catch (err) {
+          return null;
+        }
+      }
+
+      function writeCache(username, data) {
+        try {
+          const payload = JSON.stringify({
+            timestamp: Date.now(),
+            data: data
+          });
+          sessionStorage.setItem(CACHE_PREFIX + username.toLowerCase(), payload);
+        } catch (err) {
+          // Ignore quota or disabled storage errors
+        }
+      }
+
+      function setStatus(message, type) {
+        if (!message) {
+          statusBanner.textContent = "";
+          statusBanner.className = "status-banner";
+          return;
+        }
+        statusBanner.textContent = message;
+        statusBanner.className = "status-banner visible " + (type || "info");
+      }
+
+      function formatNumber(num) {
+        return new Intl.NumberFormat("en-US").format(num);
+      }
+
+      function formatAccountAge(createdAtIso) {
+        const created = new Date(createdAtIso);
+        const now = new Date();
+        const diffMs = Math.max(0, now - created);
+        const days = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+        if (days < 30) return days + "d";
+        const months = Math.floor(days / 30.4375);
+        if (months < 12) return months + " mo";
+        const years = Math.floor(days / 365.25);
+        const remMonths = Math.floor((days % 365.25) / 30.4375);
+        return remMonths > 0 ? years + "y " + remMonths + "m" : years + " yrs";
+      }
+
+      function formatResetTime(unixSeconds) {
+        if (!unixSeconds) return "shortly";
+        const date = new Date(Number(unixSeconds) * 1000);
+        return date.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+      }
+
+      function buildHeaders() {
+        const headers = {
+          "Accept": "application/vnd.github+json",
+          "X-GitHub-Api-Version": "2022-11-28"
+        };
+        if (inMemoryToken) {
+          headers["Authorization"] = "Bearer " + inMemoryToken;
+        }
+        return headers;
+      }
+
+      async function githubFetch(url) {
+        const response = await fetch(url, { headers: buildHeaders() });
+        const remaining = response.headers.get("X-RateLimit-Remaining");
+        const limit = response.headers.get("X-RateLimit-Limit");
+        const reset = response.headers.get("X-RateLimit-Reset");
+        const resource = response.headers.get("X-RateLimit-Resource") || "core";
+
+        if (remaining !== null && limit !== null) {
+          rateInfoEl.textContent = "API (" + resource + "): " + remaining + "/" + limit + " left";
+        }
+
+        if (!response.ok) {
+          if (response.status === 404) {
+            throw new Error("GitHub user not found. Double-check the spelling and try again.");
+          }
+          if (response.status === 401) {
+            throw new Error("Invalid GitHub token. Clear or replace the optional token and try again.");
+          }
+          if (response.status === 403 || response.status === 429) {
+            const resetStr = formatResetTime(reset);
+            throw new Error(
+              "GitHub API rate limit reached (" + resource + "). Reset time: " + resetStr + ". Add an optional fine-grained token or wait for reset."
+            );
+          }
+          throw new Error("GitHub API error (HTTP " + response.status + "). Please try again.");
+        }
+
+        return response.json();
+      }
+
+      // Fetch up to 300 owned non-fork repos (3 pages x 100)
+      async function fetchOwnedNonForkRepos(username, publicReposCount) {
+        const maxPages = Math.min(3, Math.max(1, Math.ceil((publicReposCount || 1) / 100)));
+        const ownedNonForks = [];
+
+        for (let page = 1; page <= maxPages; page++) {
+          const url =
+            "https://api.github.com/users/" +
+            encodeURIComponent(username) +
+            "/repos?type=owner&per_page=100&page=" +
+            page +
+            "&sort=updated";
+          const batch = await githubFetch(url);
+          if (!Array.isArray(batch) || batch.length === 0) break;
+
+          for (let i = 0; i < batch.length; i++) {
+            const repo = batch[i];
+            if (!repo.fork) {
+              ownedNonForks.push({
+                name: repo.name,
+                html_url: repo.html_url,
+                description: repo.description || "",
+                stargazers_count: repo.stargazers_count || 0,
+                language: repo.language || ""
+              });
+            }
+          }
+
+          if (batch.length < 100) break;
+        }
+
+        return ownedNonForks;
+      }
+
+      async function fetchMergedPrCount(username) {
+        const query = encodeURIComponent("is:pr author:" + username + " is:merged");
+        const url = "https://api.github.com/search/issues?q=" + query + "&per_page=1";
+        const data = await githubFetch(url);
+        return typeof data.total_count === "number" ? data.total_count : 0;
+      }
+
+      function computeTier(value, thresholds) {
+        // thresholds: [default, bronze, silver, gold]
+        const names = ["Default", "Bronze", "Silver", "Gold"];
+        const classes = ["default", "bronze", "silver", "gold"];
+        let unlockedIndex = -1;
+
+        for (let i = 0; i < thresholds.length; i++) {
+          if (value >= thresholds[i]) {
+            unlockedIndex = i;
+          }
+        }
+
+        const currentTier = unlockedIndex >= 0 ? names[unlockedIndex] : "Locked";
+        const tierClass = unlockedIndex >= 0 ? classes[unlockedIndex] : "locked";
+        const nextIndex = unlockedIndex + 1;
+
+        if (nextIndex >= thresholds.length) {
+          return {
+            currentTier: currentTier,
+            tierClass: tierClass,
+            nextTier: null,
+            nextTarget: null,
+            remaining: 0,
+            percent: 100
+          };
+        }
+
+        const nextTarget = thresholds[nextIndex];
+        const prevTarget = unlockedIndex >= 0 ? thresholds[unlockedIndex] : 0;
+        const span = Math.max(1, nextTarget - prevTarget);
+        const progressInTier = Math.max(0, value - prevTarget);
+        const percent = Math.min(100, Math.round((progressInTier / span) * 100));
+
+        return {
+          currentTier: currentTier,
+          tierClass: tierClass,
+          nextTier: names[nextIndex],
+          nextTarget: nextTarget,
+          remaining: Math.max(0, nextTarget - value),
+          percent: percent
+        };
+      }
+
+      function buildAchievementsModel(metrics) {
+        const pullSharkThresholds = [2, 16, 128, 1024];
+        const pullSharkTier = computeTier(metrics.mergedPrs, pullSharkThresholds);
+
+        const starstruckThresholds = [16, 128, 512, 4096];
+        const starstruckTier = computeTier(metrics.maxStars, starstruckThresholds);
+
+        return [
+          {
+            id: "pull-shark",
+            name: "Pull Shark",
+            symbol: "PR",
+            measurable: true,
+            valueLabel: formatNumber(metrics.mergedPrs) + " merged PRs authored (estimated)",
+            thresholds: pullSharkThresholds,
+            tier: pullSharkTier,
+            description: "Opened pull requests that have been merged into public repositories.",
+            nextStep: pullSharkTier.nextTier
+              ? "Merge " + formatNumber(pullSharkTier.remaining) + " more PR" + (pullSharkTier.remaining === 1 ? "" : "s") + " to reach " + pullSharkTier.nextTier + " (" + formatNumber(pullSharkTier.nextTarget) + ")."
+              : "Maximum Gold tier reached (1,024+ merged PRs)."
+          },
+          {
+            id: "starstruck",
+            name: "Starstruck",
+            symbol: "★",
+            measurable: true,
+            valueLabel:
+              formatNumber(metrics.maxStars) +
+              " stars on top repo" +
+              (metrics.topRepoName ? " (" + metrics.topRepoName + ")" : ""),
+            thresholds: starstruckThresholds,
+            tier: starstruckTier,
+            description: "Created a public non-fork repository that reached milestone star counts.",
+            nextStep: starstruckTier.nextTier
+              ? "Earn " + formatNumber(starstruckTier.remaining) + " more star" + (starstruckTier.remaining === 1 ? "" : "s") + " on your top repo to unlock " + starstruckTier.nextTier + " (" + formatNumber(starstruckTier.nextTarget) + ")."
+              : "Maximum Gold tier reached (4,096+ stars on a single owned repo)."
+          },
+          {
+            id: "pair-extraordinaire",
+            name: "Pair Extraordinaire",
+            symbol: "CO",
+            measurable: false,
+            thresholds: [1, 10, 24, 48],
+            description: "Co-authored commits in merged pull requests (tiers: 1 / 10 / 24 / 48). Not measurable via public REST search.",
+            nextStep: "Add a 'Co-authored-by: Name <email>' trailer on a new line at the end of a commit message in a merged PR."
+          },
+          {
+            id: "galaxy-brain",
+            name: "Galaxy Brain",
+            symbol: "GB",
+            measurable: false,
+            thresholds: [2, 8, 16, 32],
+            description: "Accepted answers in repository Discussions (tiers: 2 / 8 / 16 / 32). Not measurable via public REST API.",
+            nextStep: "Answer questions in a project's repository Discussions tab (not global GitHub Community) and have the author mark your reply as the answer."
+          },
+          {
+            id: "quickdraw",
+            name: "Quickdraw",
+            symbol: "QD",
+            measurable: false,
+            thresholds: null,
+            description: "One-time badge earned by closing an issue or pull request within 5 minutes of opening it.",
+            nextStep: "Open an issue or pull request on a repo you maintain and close it within 5 minutes."
+          },
+          {
+            id: "yolo",
+            name: "YOLO",
+            symbol: "YL",
+            measurable: false,
+            thresholds: null,
+            description: "One-time badge earned by merging a pull request without a code review.",
+            nextStep: "Open a pull request on a repository where you have merge rights and merge it without waiting for a review."
+          },
+          {
+            id: "public-sponsor",
+            name: "Public Sponsor",
+            symbol: "♥",
+            measurable: false,
+            thresholds: null,
+            description: "One-time badge earned by publicly sponsoring an open-source developer or organization through GitHub Sponsors.",
+            nextStep: "Sponsor any eligible maintainer via github.com/sponsors with your sponsorship visibility set to Public."
+          }
+        ];
+      }
+
+      function renderReport(report) {
+        currentReport = report;
+        const user = report.user;
+        const metrics = report.metrics;
+        const achievements = buildAchievementsModel(metrics);
+
+        // Link to real profile achievements tab
+        realBadgesLink.href = "https://github.com/" + encodeURIComponent(user.login) + "?tab=achievements";
+
+        // Profile header
+        profileAvatar.src = user.avatar_url;
+        profileAvatar.alt = user.login + " avatar";
+        profileName.textContent = user.name || user.login;
+        profileLoginLink.textContent = "@" + user.login;
+        profileLoginLink.href = user.html_url;
+        profileBio.textContent = user.bio || "No public bio set on GitHub.";
+        profileBio.style.display = user.bio ? "block" : "none";
+
+        statStars.textContent = formatNumber(metrics.totalStars);
+        statRepos.textContent = formatNumber(user.public_repos);
+        statFollowers.textContent = formatNumber(user.followers);
+        statFollowing.textContent = formatNumber(user.following);
+        statAge.textContent = formatAccountAge(user.created_at);
+
+        // Render Achievement Cards
+        achievementsGrid.innerHTML = "";
+        achievements.forEach(function (item) {
+          const card = document.createElement("article");
+          const cardTierClass = item.measurable ? "tier-" + item.tier.tierClass : "tier-unverified";
+          card.className = "badge-card " + cardTierClass;
+
+          const header = document.createElement("div");
+          header.className = "badge-header";
+
+          const titleGroup = document.createElement("div");
+          titleGroup.className = "badge-title-group";
+
+          const emblem = document.createElement("div");
+          emblem.className = "badge-emblem";
+          emblem.setAttribute("aria-hidden", "true");
+          emblem.textContent = item.symbol;
+
+          const titleText = document.createElement("div");
+          const h3 = document.createElement("h3");
+          h3.className = "badge-name";
+          h3.textContent = item.name;
+
+          const metricP = document.createElement("p");
+          metricP.className = "badge-metric";
+          metricP.textContent = item.measurable ? item.valueLabel : "Cannot verify via API";
+
+          titleText.appendChild(h3);
+          titleText.appendChild(metricP);
+          titleGroup.appendChild(emblem);
+          titleGroup.appendChild(titleText);
+
+          const pill = document.createElement("span");
+          if (item.measurable) {
+            pill.className = "tier-pill " + item.tier.tierClass;
+            pill.textContent = item.tier.currentTier;
+          } else {
+            pill.className = "tier-pill unverified";
+            pill.textContent = "Cannot verify via API";
+          }
+
+          header.appendChild(titleGroup);
+          header.appendChild(pill);
+          card.appendChild(header);
+
+          // Progress bar for measurable tiered badges
+          if (item.measurable && item.thresholds) {
+            const progressWrap = document.createElement("div");
+            progressWrap.className = "progress-wrap";
+
+            const track = document.createElement("div");
+            track.className = "progress-track";
+            track.setAttribute("role", "progressbar");
+            track.setAttribute("aria-label", item.name + " tier progress");
+            track.setAttribute("aria-valuemin", "0");
+            track.setAttribute("aria-valuemax", "100");
+            track.setAttribute("aria-valuenow", String(item.tier.percent));
+
+            const fill = document.createElement("div");
+            fill.className = "progress-fill";
+            fill.style.width = item.tier.percent + "%";
+            track.appendChild(fill);
+
+            const stepsRow = document.createElement("div");
+            stepsRow.className = "tier-steps";
+            const currentVal = item.id === "pull-shark" ? metrics.mergedPrs : metrics.maxStars;
+            item.thresholds.forEach(function (t) {
+              const stepSpan = document.createElement("span");
+              stepSpan.textContent = formatNumber(t);
+              if (currentVal >= t) {
+                stepSpan.className = "reached";
+              }
+              stepsRow.appendChild(stepSpan);
+            });
+
+            progressWrap.appendChild(track);
+            progressWrap.appendChild(stepsRow);
+            card.appendChild(progressWrap);
+          }
+
+          const desc = document.createElement("p");
+          desc.className = "badge-desc";
+          desc.textContent = item.description;
+          card.appendChild(desc);
+
+          const nextBox = document.createElement("div");
+          nextBox.className = "next-milestone";
+          const strong = document.createElement("strong");
+          strong.textContent = "Next step: ";
+          nextBox.appendChild(strong);
+          nextBox.appendChild(document.createTextNode(item.nextStep));
+          card.appendChild(nextBox);
+
+          achievementsGrid.appendChild(card);
+        });
+
+        // Render "Earn your next badge" checklist
+        nextBadgeChecklist.innerHTML = "";
+        achievements.forEach(function (item) {
+          const li = document.createElement("li");
+          const badge = document.createElement("span");
+          const isMaxed = item.measurable && !item.tier.nextTier;
+
+          badge.className = "check-status" + (isMaxed ? " done" : "");
+          badge.textContent = isMaxed ? "MAX" : item.measurable ? item.tier.currentTier.toUpperCase() : "MANUAL";
+
+          const textWrap = document.createElement("div");
+          const title = document.createElement("strong");
+          title.textContent = item.name + ": ";
+          textWrap.appendChild(title);
+          textWrap.appendChild(document.createTextNode(item.nextStep));
+
+          li.appendChild(badge);
+          li.appendChild(textWrap);
+          nextBadgeChecklist.appendChild(li);
+        });
+
+        // Render Top 5 Starred Repos
+        topReposList.innerHTML = "";
+        if (metrics.topRepos.length === 0) {
+          const emptyLi = document.createElement("li");
+          emptyLi.className = "repo-item";
+          emptyLi.textContent = "No public non-fork repositories found.";
+          topReposList.appendChild(emptyLi);
+        } else {
+          metrics.topRepos.forEach(function (repo) {
+            const li = document.createElement("li");
+            li.className = "repo-item";
+
+            const info = document.createElement("div");
+            info.className = "repo-info";
+
+            const link = document.createElement("a");
+            link.className = "repo-name";
+            link.href = repo.html_url;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            link.textContent = repo.name;
+            info.appendChild(link);
+
+            if (repo.description) {
+              const p = document.createElement("p");
+              p.className = "repo-desc";
+              p.textContent = repo.description;
+              info.appendChild(p);
+            }
+
+            const stars = document.createElement("span");
+            stars.className = "repo-stars";
+            stars.textContent = "★ " + formatNumber(repo.stargazers_count);
+
+            li.appendChild(info);
+            li.appendChild(stars);
+            topReposList.appendChild(li);
+          });
+        }
+
+        resultsArea.classList.remove("hidden");
+      }
+
+      async function lookupUser(rawUsername) {
+        const username = rawUsername.trim().replace(/^@+/, "");
+        if (!username) {
+          setStatus("Please enter a valid GitHub username.", "error");
+          usernameInput.focus();
+          return;
+        }
+
+        // Basic GitHub username validation
+        if (!/^[a-zA-Z0-9](?:[a-zA-Z0-9]|-(?=[a-zA-Z0-9])){0,38}$/.test(username)) {
+          setStatus("Invalid GitHub username format.", "error");
+          usernameInput.focus();
+          return;
+        }
+
+        usernameInput.value = username;
+        updateUrlParam(username);
+
+        // Check 10-minute sessionStorage cache first
+        const cached = readCache(username);
+        if (cached) {
+          renderReport(cached.data);
+          const minsAgo = Math.max(0, Math.floor((Date.now() - cached.timestamp) / 60000));
+          setStatus(
+            "Showing cached results for @" + username + " (" + (minsAgo === 0 ? "just now" : minsAgo + "m ago") + ", cached for 10 min).",
+            "info"
+          );
+          return;
+        }
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Checking...";
+        setStatus("Fetching public profile, repositories, and merged PRs for @" + username + "...", "info");
+
+        try {
+          const user = await githubFetch("https://api.github.com/users/" + encodeURIComponent(username));
+          if (user.type && user.type !== "User") {
+            throw new Error("@" + user.login + " is a GitHub " + user.type + ". Profile achievements apply to personal User accounts.");
+          }
+
+          const [repos, mergedPrs] = await Promise.all([
+            fetchOwnedNonForkRepos(user.login, user.public_repos),
+            fetchMergedPrCount(user.login)
+          ]);
+
+          let totalStars = 0;
+          let maxStars = 0;
+          let topRepoName = "";
+
+          for (let i = 0; i < repos.length; i++) {
+            const s = repos[i].stargazers_count;
+            totalStars += s;
+            if (s > maxStars) {
+              maxStars = s;
+              topRepoName = repos[i].name;
+            }
+          }
+
+          const topRepos = repos
+            .slice()
+            .sort(function (a, b) {
+              return b.stargazers_count - a.stargazers_count;
+            })
+            .slice(0, 5);
+
+          const report = {
+            user: {
+              login: user.login,
+              name: user.name,
+              avatar_url: user.avatar_url,
+              html_url: user.html_url,
+              bio: user.bio,
+              followers: user.followers,
+              following: user.following,
+              public_repos: user.public_repos,
+              created_at: user.created_at
+            },
+            metrics: {
+              mergedPrs: mergedPrs,
+              totalStars: totalStars,
+              maxStars: maxStars,
+              topRepoName: topRepoName,
+              topRepos: topRepos
+            }
+          };
+
+          writeCache(user.login, report);
+          renderReport(report);
+          setStatus("", "");
+        } catch (err) {
+          setStatus(err.message || "Unable to fetch GitHub data.", "error");
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = "Check Achievements";
+        }
+      }
+
+      function updateUrlParam(username) {
+        try {
+          const url = new URL(window.location.href);
+          url.searchParams.set("u", username);
+          window.history.replaceState({}, "", url.toString());
+        } catch (err) {
+          // Ignore history errors in restricted environments
+        }
+      }
+
+      function buildShareableUrl(username) {
+        const base = "https://shrijeetdev.github.io/github-achievements/";
+        try {
+          const current = new URL(window.location.href);
+          if (current.protocol.startsWith("http")) {
+            current.searchParams.set("u", username);
+            return current.toString();
+          }
+        } catch (err) {
+          // Fall back to canonical URL
+        }
+        return base + "?u=" + encodeURIComponent(username);
+      }
+
+      async function copyText(text, buttonEl, successLabel) {
+        const original = buttonEl.textContent;
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(text);
+          } else {
+            const ta = document.createElement("textarea");
+            ta.value = text;
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            document.body.removeChild(ta);
+          }
+          buttonEl.textContent = successLabel;
+          setTimeout(function () {
+            buttonEl.textContent = original;
+          }, 2000);
+        } catch (err) {
+          setStatus("Could not copy automatically. Please copy manually.", "error");
+        }
+      }
+
+      // Event Listeners
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        lookupUser(usernameInput.value);
+      });
+
+      sampleBtn.addEventListener("click", function () {
+        usernameInput.value = "torvalds";
+        lookupUser("torvalds");
+      });
+
+      tokenInput.addEventListener("input", function () {
+        inMemoryToken = tokenInput.value.trim();
+        rateInfoEl.textContent = inMemoryToken
+          ? "Authenticated mode: higher API rate limits active (in memory only)"
+          : "Public API: 60 core/hr, 10 search/min";
+      });
+
+      clearTokenBtn.addEventListener("click", function () {
+        inMemoryToken = "";
+        tokenInput.value = "";
+        rateInfoEl.textContent = "Public API: 60 core/hr, 10 search/min";
+      });
+
+      copySummaryBtn.addEventListener("click", function () {
+        if (!currentReport) return;
+        const u = currentReport.user;
+        const m = currentReport.metrics;
+        const ps = computeTier(m.mergedPrs, [2, 16, 128, 1024]);
+        const ss = computeTier(m.maxStars, [16, 128, 512, 4096]);
+
+        const lines = [
+          "GitHub Achievements Progress for @" + u.login + " (estimated from public data):",
+          "- Pull Shark: " + ps.currentTier + " (" + formatNumber(m.mergedPrs) + " merged PRs" + (ps.nextTier ? ", " + formatNumber(ps.remaining) + " to " + ps.nextTier : "") + ")",
+          "- Starstruck: " + ss.currentTier + " (" + formatNumber(m.maxStars) + " top repo stars" + (ss.nextTier ? ", " + formatNumber(ss.remaining) + " to " + ss.nextTier : "") + ")",
+          "- Total Stars: " + formatNumber(m.totalStars) + " across " + formatNumber(u.public_repos) + " public repos",
+          "Check yours via shrijeetdev.github.io/github-achievements"
+        ];
+
+        copyText(lines.join("\n"), copySummaryBtn, "Copied!");
+      });
+
+      copyLinkBtn.addEventListener("click", function () {
+        if (!currentReport) return;
+        const shareUrl = buildShareableUrl(currentReport.user.login);
+        copyText(shareUrl, copyLinkBtn, "URL Copied!");
+      });
+
+      // Initialize from ?u=username query parameter if present
+      (function initFromUrl() {
+        try {
+          const params = new URLSearchParams(window.location.search);
+          const initialUser = params.get("u");
+          if (initialUser && initialUser.trim()) {
+            usernameInput.value = initialUser.trim();
+            lookupUser(initialUser.trim());
+          }
+        } catch (err) {
+          // Ignore malformed query string
+        }
+      })();
+    })();
+  </script>
+</body>
+</html>
